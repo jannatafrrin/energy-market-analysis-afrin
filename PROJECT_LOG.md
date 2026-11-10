@@ -369,3 +369,36 @@ observations — SA1's intensity is driven heavily by solar availability
 demand-vs-intensity relationship compared to NSW1's more directly
 demand-driven, coal/gas-dependent dispatch. Closes Problem 1's fifth and
 final core question with a calculated, not estimated, result.
+
+## Stage 3 continued: Extending to 60-day range
+
+**New API constraint discovered via docs:** the
+5-minute interval cap is 8 days maximum per request (confirmed at
+docs.openelectricity.org.au/api-reference/data-limits/), surfaced by a
+`400 Bad Request` when attempting a direct 60-day pull at `interval="5m"`.
+Solved by chunking: looping in 8-day windows, calling the API once per
+chunk, and appending all chunks' parsed rows into one combined list before
+resampling — rather than switching to a coarser native interval, which
+would have meant losing precision in the final 30-min resample.
+
+ NSW1's 60-day row count (40,320 total,
+2,880 per fueltype × 9 fueltypes) initially looked short of the expected
+51,840 (60 × 48 × 2 regions × 9 fueltypes). Investigated via
+`value_counts()` rather than assuming a data gap — confirmed SA1 simply
+has 5 fuel types, not 9 (no coal, bioenergy, hydro, or pumps), consistent
+with the original 1-week finding, now confirmed as a structural fact
+about SA1's generation mix rather than a 1-week coincidence.
+
+**Real bug surfaced by more data:** the longer window exposed a case the
+1-week sample never hit — `distillate` showing `inf` carbon intensity,
+from non-zero emissions divided by 0 average power (a brief 5-min firing
+event that rounds to ~0 once resampled to 30-min, but still contributes
+real emissions). The original `.fillna(0)` guard only caught `NaN`
+(0÷0), not `inf` (nonzero÷0) — a different special float value entirely.
+Fixed with `.replace([np.inf, -np.inf], 0)` before the `NaN` fill.
+
+**Result:** core findings hold up across 60 days — NSW1 coal carbon
+intensity is stable (0.890 vs. 0.891 in the 1-week sample), confirming
+the original finding wasn't a short-window fluke. `distillate` now shows
+real nonzero values (0.017 NSW1, 0.054 SA1), a genuine behavior the
+1-week window was too short to capture.

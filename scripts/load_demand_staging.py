@@ -9,8 +9,8 @@ import pandas as pd
 
 DB_PATH = "data/energy_analytics.db"
 RAW_FILES = [
-    "data/raw/nsw1_demand_1week.csv",
-    "data/raw/sa1_demand_1week.csv",
+    "data/raw/nsw1_demand_60day.csv",
+    "data/raw/sa1_demand_60day.csv",
 ]
 
 
