@@ -402,3 +402,42 @@ intensity is stable (0.890 vs. 0.891 in the 1-week sample), confirming
 the original finding wasn't a short-window fluke. `distillate` now shows
 real nonzero values (0.017 NSW1, 0.054 SA1), a genuine behavior the
 1-week window was too short to capture.
+
+## Stage 3 continued: Re-verifying findings against 60-day data
+
+Re-ran all six original analytical queries against the full 60-day dataset
+(June 18 - August 17) to check whether 1-week findings held up with more
+data and seasonal variation.
+
+**Stable findings (unchanged in substance):**
+- NSW1's top emitter remains coal (0.890 vs. 0.891 in the 1-week sample)
+- SA1's top emitter remains gas (0.484, identical)
+- NSW1's low-carbon windows remain hours 01:00-03:00
+- NSW1's intensity still peaks midday/early afternoon (shifted from ~13:00
+  to ~15:00, same general shape)
+
+**Changed findings, with explanation:**
+- NSW1's least-dirty non-zero fuel type changed from bioenergy (0.033) to
+  distillate (0.017). Not a new bug — distillate averaged exactly 0.0 in
+  the 1-week sample (no firing events occurred in that window), so it was
+  excluded by the `HAVING avg_carbon_intensity > 0` filter. The 60-day
+  data captures real, intermittent distillate firing events (the same
+  ones that originally caused the `inf` bug), giving it a genuine non-zero
+  average lower than bioenergy's.
+- Demand-carbon intensity correlation shifted meaningfully: NSW1 from
+  r=0.43 to r=0.33 (weaker), SA1 from r=0.28 to r=0.35 (stronger) — the
+  two regions are now much closer together than the 1-week sample
+  suggested. Interpreted as the 1-week sample being more vulnerable to
+  that specific week's idiosyncrasies (weather, demand pattern); the
+  60-day figure, spanning more real-world variation, is the more
+  defensible estimate of the underlying relationship. The qualitative
+  finding (demand and carbon intensity are weakly-to-moderately
+  positively correlated in both regions) held; only the regional
+  difference narrowed.
+
+**Conclusion:** most core findings are robust across data volume, which
+is itself a useful validation step. The correlation coefficient is a
+standalone result (answers Problem 1's demand question directly) rather
+than an input to further calculations — its most valuable next use is
+visualization in the Stage 4 dashboard (e.g. a demand-vs-intensity
+scatter plot per region).

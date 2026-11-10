@@ -92,12 +92,12 @@ Analysis (run_query.py + sql/*.sql)
    across fuel types produced a flat, physically implausible ~0.17 result
    for every hour. Fixed by recalculating from summed totals
    (sum emissions ÷ sum power) rather than averaging pre-computed ratios.
-5. **Demand correlates with carbon intensity, moderately — more so in
-   NSW1 (r = 0.43) than SA1 (r = 0.28).** NSW1's coal/gas-dependent grid
-   tracks demand fairly directly; SA1's weaker correlation reflects solar
-   dominating its intensity regardless of exact demand level (near-zero
-   at midday almost independent of demand).
-
+5. **Demand correlates weakly-to-moderately with carbon intensity in both
+   regions** — NSW1 r = 0.33, SA1 r = 0.35 (validated against 60 days of
+   data; an initial 1-week sample suggested a larger gap between regions,
+   0.43 vs 0.28, which narrowed substantially with more data). The
+   relationship is real in both regions but not strongly differentiated
+   between them.
 ## Business Recommendations
 
 - NSW1's overnight hours (01:00-03:00) are the most reliable low-carbon
@@ -107,11 +107,11 @@ Analysis (run_query.py + sql/*.sql)
 - The midday intensity peak in NSW1 warrants further investigation against demand data to confirm as demand-driven. It suggests targeted
   demand-response programs during afternoon peak hours could meaningfully
   reduce emissions.
-- The moderate demand-carbon intensity correlation in NSW1 (r = 0.43)
-  supports targeted demand-response programs during high-demand periods
-  as a viable emissions-reduction lever; SA1's weaker correlation (r = 0.28)
-  suggests renewable availability, not demand timing, is the dominant
-  lever there.
+- - The demand-carbon intensity correlation (NSW1 r = 0.33, SA1 r = 0.35)
+  supports demand-response programs as a plausible emissions-reduction
+  lever in both regions, though the relationship is moderate rather than
+  strong in either case — renewable availability likely remains a bigger
+  driver of SA1's intensity than demand timing alone.
 
 ## Repository Structure
 
