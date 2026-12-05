@@ -11,10 +11,13 @@ DB_PATH = "data/energy_analytics.db"
 OUTPUT_DIR = "dashboards/data"
 
 QUERIES = {
+
     "fueltype_carbon_intensity_ranking": "sql/fueltype_carbon_intensity_ranking.sql",
     "carbon_intensity_by_hour_nsw1": "sql/carbon_intensity_by_hour_nsw1.sql",
     "demand_carbon_correlation": "sql/demand_carbon_correlation.sql",
     "demand_correlation": "sql/demand_correlation.sql",
+    "lowest_carbon_windows_per_region": "sql/lowest_carbon_windows_per_region.sql",
+
 }
 
 
