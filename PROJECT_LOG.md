@@ -441,3 +441,46 @@ standalone result (answers Problem 1's demand question directly) rather
 than an input to further calculations — its most valuable next use is
 visualization in the Stage 4 dashboard (e.g. a demand-vs-intensity
 scatter plot per region).
+
+## Stage 4: Dashboard (Tableau)
+
+**Tool choice:** Power BI Desktop doesn't run natively on macOS (Windows-only,
+requiring a VM) — confirmed via docs before installing anything. Switched to
+Tableau Desktop, which has native Apple Silicon support, confirmed via
+Activity Monitor (Kind: Apple) and About Tableau (2026.3.1, Mac with Apple
+Silicon).
+
+**ODBC attempted, then abandoned — a real, documented limitation, not a
+config mistake:** built a full SQLite ODBC connection (unixODBC + sqliteodbc
+via Homebrew, DSN registered in both `~/.odbc.ini` and iODBC's
+`~/Library/ODBC/` location, since Tableau uses iODBC specifically, distinct
+from the unixODBC files used elsewhere). Connection tested successfully via
+`isql` at the command line — but Tableau Desktop itself couldn't load the
+driver (empty Driver dropdown, "drivers not installed" error). Root cause:
+Tableau's code-signing/library-validation requirements reject unsigned,
+Homebrew-built `.so` drivers — a known class of issue affecting other
+databases too (confirmed via Tableau's own KB for similar Postgres/Snowflake
+cases on Mac). Pivoted to exporting query results as CSVs
+(`scripts/export_dashboard_data.py`) and connecting Tableau to those
+directly — appropriate here since the dataset is a fixed 60-day snapshot,
+not continuously updating.
+
+**Debugging: Tableau's "+" connections button vs. "New Data Source":**
+repeatedly added new CSVs via the "+" icon inside an existing data source's
+Connections panel, which relates/merges tables rather than creating an
+independent source — caused field-name collisions and broken "Rem..."
+references across multiple charts. Fixed by always using the top menu
+Data -> New Data Source for each new CSV, never the in-panel "+".
+
+**Debugging: aggregation collapsing scatter/line charts to single points:**
+numeric fields (hour-of-day, demand) were auto-summed by Tableau's default
+aggregation, collapsing thousands of rows into 1-2 marks. Fixed by
+converting categorical numeric fields (e.g. hour 0-23) to Dimensions rather
+than Measures, and/or adding the right field to Detail so each row stays a
+distinct mark.
+
+**Result:** 4-chart dashboard — demand vs. carbon intensity scatter (visual
+confirmation of the r=0.33/0.35 correlation), NSW1 hourly pattern, fuel-type
+comparison bar chart, lowest-carbon windows per region. Exported as a static
+image for the repo rather than published live, given the ODBC/signing
+constraint above.

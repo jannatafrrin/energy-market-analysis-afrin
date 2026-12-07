@@ -98,6 +98,22 @@ Analysis (run_query.py + sql/*.sql)
    0.43 vs 0.28, which narrowed substantially with more data). The
    relationship is real in both regions but not strongly differentiated
    between them.
+
+## Dashboard
+
+![NEM Carbon Intensity Dashboard](dashboards/screenshots/dashboard.png)
+
+Built in Tableau Desktop from the analytical queries above:
+- Demand vs. carbon intensity correlation (NSW1 r = 0.33, SA1 r = 0.35)
+- NSW1 carbon intensity by hour of day (midday peak)
+- Fuel-type carbon intensity comparison across both regions
+- Lowest-carbon dispatch windows per region
+
+Data exported via `scripts/export_dashboard_data.py`, connecting Tableau
+to CSV snapshots of each query result rather than a live ODBC connection
+(see PROJECT_LOG.md for why — a real, documented Mac/Tableau driver-signing
+issue, not a workaround of convenience).
+   
 ## Business Recommendations
 
 - NSW1's overnight hours (01:00-03:00) are the most reliable low-carbon
