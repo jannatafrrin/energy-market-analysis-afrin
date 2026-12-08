@@ -5,17 +5,12 @@ rationale. It's the raw material for the README's architecture section
 and for explaining "why" in interviews.
 
 ## Decisions Log
-| Date | Decision | Rationale |
+| Day | Decision | Rationale |
 |------|----------|-----------|
-| 2026-07-27 | Use OpenNEM, not raw AEMO NEMWEB | Cleaner grain, industry-standard starting point |
-| 2026-07-27 | Scope to NSW1 + SA1, 30-min interval, 12 months | Coal-heavy vs renewables-heavy contrast makes comparisons meaningful; 30-min granularity is sufficient for the analytical questions, avoids unnecessary data volume |
+| Day1 | Use OpenNEM, not raw AEMO NEMWEB | Cleaner grain, industry-standard starting point |
+| Day1 | Scope to NSW1 + SA1, 30-min interval, 12 months | Coal-heavy vs renewables-heavy contrast makes comparisons meaningful; 30-min granularity is sufficient for the analytical questions, avoids unnecessary data volume |
 
-## Open Questions
--
-
-## Next Steps
--
-## [2026-08-17] Data access method: API over manual CSV export
+## [Day 2] Data access method: API over manual CSV export
 
 **Decision:** Use OpenElectricity API (scripted pull) instead of the site's manual CSV export button.
 
@@ -33,7 +28,7 @@ preserved reliably at 1Y range, and this wasn't worth testing further.
 **Trade-off accepted:** Slightly more setup time (API key registration, auth handling) 
 in exchange for a durable pipeline design.
 
-## [2026-08-21] API integration debugging: 5-min pull, region parsing
+## [Day 3] API integration debugging: 5-min pull, region parsing
 
 **Context:** First working end-to-end test pull from the OpenElectricity API 
 (get_network_data), covering NSW1/SA1-adjacent groundwork before the full 
@@ -484,3 +479,25 @@ confirmation of the r=0.33/0.35 correlation), NSW1 hourly pattern, fuel-type
 comparison bar chart, lowest-carbon windows per region. Exported as a static
 image for the repo rather than published live, given the ODBC/signing
 constraint above.
+
+---
+
+## Correction: scope note (12-month plan superseded)
+
+The original Decisions Log entry (2026-07-27) scoped this project to 12
+months of data. That plan was superseded during Stage 3 — see "Extending
+to 60-day range" below, which explains the 8-day API chunking constraint
+that shaped the actual approach. Final scope: 60 days (2026-06-18 to
+2026-08-17). A full 12-month pull remains a documented future extension,
+not the delivered scope.
+
+## Project completion
+
+All five of Problem 1's core questions answered and validated against the
+full 60-day dataset (see README.md for the consolidated findings). Stage 4
+dashboard built in Tableau, exported as a static image given the
+ODBC/code-signing constraint documented above. Repository made public at
+github.com/jannatafrrin/energy-market-analysis-afrin, after confirming no
+committed secrets (API key history checked; `.env` confirmed never
+committed). README updated to reflect 60-day figures throughout, replacing
+the earlier 1-week numbers left over from Stage 1-2 drafts.
